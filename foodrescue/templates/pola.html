@@ -1,0 +1,413 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="py-10 px-8 ">
+    <div class="max-w-7xl mx-auto">
+        <h1 class="text-4xl font-bold text-center custom-teal-text mb-8">Pola Makan Sehat</h1>
+        
+        <div class="space-y-6">
+            <!-- Card 1: Makan dengan Porsi Cukup -->
+            <div class="bg-white p-6 rounded-lg shadow-md flex items-center space-x-6">
+                <img src="{% static 'img/1.png' %}" alt="Makan dengan Porsi Cukup" class="h-24 w-24 object-cover rounded-md">
+                <div>
+                    <h2 class="text-xl font-semibold">Makan dengan Porsi Cukup</h2>
+                    <p class="text-sm text-gray-600 mt-2">Hindari makan berlebihan. Dengarkan sinyal lapar dan kenyang dari tubuh.</p>
+                </div>
+            </div>
+
+            <!-- Card 2: Konsumsi Makanan Seimbang -->
+            <div class="bg-white p-6 rounded-lg shadow-md flex items-center space-x-6">
+                <img src="{% static 'img/2.svg' %}" alt="Konsumsi Makanan Seimbang" class="h-24 w-24 object-cover rounded-md">
+                <div>
+                    <h2 class="text-xl font-semibold">Konsumsi Makanan Seimbang</h2>
+                    <p class="text-sm text-gray-600 mt-2">Sertakan karbohidrat kompleks, protein tanpa lemak, lemak sehat, sayur, dan buah dalam setiap makan.</p>
+                </div>
+            </div>
+
+            <!-- Card 3: Jadwal Makan Teratur -->
+            <div class="bg-white p-6 rounded-lg shadow-md flex items-center space-x-6">
+                <img src="{% static 'img/3.svg' %}" alt="Jadwal Makan Teratur" class="h-24 w-24 object-cover rounded-md">
+                <div>
+                    <h2 class="text-xl font-semibold">Jadwal Makan Teratur</h2>
+                    <p class="text-sm text-gray-600 mt-2">Sarapan, makan siang, dan malam secara konsisten, hindari ngemil berlebihan di malam hari.</p>
+                </div>
+            </div>
+
+            <!-- Card 4: Perbanyak Sayur dan Buah -->
+            <div class="bg-white p-6 rounded-lg shadow-md flex items-center space-x-6">
+                <img src="{% static 'img/4.svg' %}" alt="Perbanyak Sayur dan Buah" class="h-24 w-24 object-cover rounded-md">
+                <div>
+                    <h2 class="text-xl font-semibold">Perbanyak Sayur dan Buah</h2>
+                    <p class="text-sm text-gray-600 mt-2">Minimal 5 porsi per hari. Pilih variasi warna dan jenis untuk kandungan gizi yang beragam.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<h1 class="text-4xl font-bold text-center custom-teal-text mb-8 mt-20">Panduan Pencegahan Penyakit Menurut Sunnah</h1>
+
+<section class="py-10 px-8 bg-gray-50 mt-20 min-h-screen flex justify-center items-start">
+  <div class="flex w-full max-w-7xl space-x-8 px-4">
+
+    <!-- Kotak 1: Alergi -->
+    <div class="relative bg-white rounded-lg shadow-md border border-gray-200 p-12 pt-40 flex flex-col justify-start flex-1">
+      <div
+        class="absolute -top-20 left-1/2 transform -translate-x-1/2 w-32 h-32 rounded-full bg-[#30CAD3] flex flex-col items-center justify-center text-white shadow-lg cursor-default">
+        <i class="fas fa-allergies text-5xl mb-2"></i>
+        <span class="text-lg font-semibold select-none"></span>
+      </div>
+      <button
+        class="bg-[#30CAD3] text-white px-6 py-4 rounded-md mb-6 text-lg font-medium hover:brightness-90 transition">
+        Alergi
+      </button>
+      <div class="space-y-3">
+        <button onclick="openModal('Minuman untuk Alergi')"
+          class="w-full text-left bg-teal-100 text-teal-700 px-4 py-2 rounded hover:bg-teal-200 transition">Minuman
+          untuk Alergi</button>
+        <button onclick="openModal('Jus untuk Sinusitus')"
+          class="w-full text-left bg-teal-100 text-teal-700 px-4 py-2 rounded hover:bg-teal-200 transition">Jus untuk
+          Sinusitus</button>
+        <button onclick="openModal('Gatal gatal Alergi')"
+          class="w-full text-left bg-teal-100 text-teal-700 px-4 py-2 rounded hover:bg-teal-200 transition">Gatal gatal
+          Alergi</button>
+        <button onclick="openModal('Autoimun')"
+          class="w-full text-left bg-teal-100 text-teal-700 px-4 py-2 rounded hover:bg-teal-200 transition">Autoimun</button>
+      </div>
+    </div>
+
+    <!-- Kotak 2: Paru Paru -->
+    <div class="relative bg-white rounded-lg shadow-md border border-gray-200 p-12 pt-40 flex flex-col justify-start flex-1">
+      <div
+        class="absolute -top-20 left-1/2 transform -translate-x-1/2 w-32 h-32 rounded-full bg-[#30CAD3] flex flex-col items-center justify-center text-white shadow-lg cursor-default">
+        <i class="fas fa-lungs text-5xl mb-2"></i>
+        <span class="text-lg font-semibold select-none"></span>
+      </div>
+      <button
+        class="bg-[#30CAD3] text-white px-6 py-4 rounded-md mb-6 text-lg font-medium hover:brightness-90 transition">
+        Paru Paru
+      </button>
+      <div class="space-y-3">
+        <button onclick="openModal('Asma/Sesak Nafas')"
+          class="w-full text-left bg-teal-100 text-teal-700 px-4 py-2 rounded hover:bg-teal-200 transition">Asma/Sesak
+          Nafas</button>
+        <button onclick="openModal('Infeksi Paru paru')"
+          class="w-full text-left bg-teal-100 text-teal-700 px-4 py-2 rounded hover:bg-teal-200 transition">Infeksi Paru
+          paru</button>
+        <button onclick="openModal('Terapi Hidrasi')"
+          class="w-full text-left bg-teal-100 text-teal-700 px-4 py-2 rounded hover:bg-teal-200 transition">Terapi
+          Hidrasi</button>
+      </div>
+    </div>
+
+    <!-- Kotak 3: Flu dan Batuk -->
+    <div class="relative bg-white rounded-lg shadow-md border border-gray-200 p-12 pt-40 flex flex-col justify-start flex-1">
+      <div
+        class="absolute -top-20 left-1/2 transform -translate-x-1/2 w-32 h-32 rounded-full bg-[#30CAD3] flex flex-col items-center justify-center text-white shadow-lg cursor-default">
+        <i class="fas fa-head-side-cough text-5xl mb-2"></i>
+        <span class="text-lg font-semibold select-none"></span>
+      </div>
+      <button
+        class="bg-[#30CAD3] text-white px-6 py-4 rounded-md mb-6 text-lg font-medium hover:brightness-90 transition">
+        Flu & Batuk
+      </button>
+      <div class="space-y-3">
+        <button onclick="openModal('Sirup batuk pilek/asma')"
+          class="w-full text-left bg-teal-100 text-teal-700 px-4 py-2 rounded hover:bg-teal-200 transition">Sirup batuk
+          pilek/asma</button>
+        <button onclick="openModal('Batuk Kering dan Berdahak')"
+          class="w-full text-left bg-teal-100 text-teal-700 px-4 py-2 rounded hover:bg-teal-200 transition">Batuk Kering
+          dan Berdahak</button>
+        <button onclick="openModal('Radang Tenggorokan')"
+          class="w-full text-left bg-teal-100 text-teal-700 px-4 py-2 rounded hover:bg-teal-200 transition">Radang
+          Tenggorokan</button>
+        <button onclick="openModal('Resep Anti Flu')"
+          class="w-full text-left bg-teal-100 text-teal-700 px-4 py-2 rounded hover:bg-teal-200 transition">Resep Anti
+          Flu</button>
+      </div>
+    </div>
+
+    <!-- Kotak 4: Tulang dan Sendi -->
+    <div class="relative bg-white rounded-lg shadow-md border border-gray-200 p-12 pt-40 flex flex-col justify-start flex-1">
+      <div
+        class="absolute -top-20 left-1/2 transform -translate-x-1/2 w-32 h-32 rounded-full bg-[#30CAD3] flex flex-col items-center justify-center text-white shadow-lg cursor-default">
+        <i class="fas fa-bone text-5xl mb-2"></i>
+        <span class="text-lg font-semibold select-none"></span>
+      </div>
+      <button
+        class="bg-[#30CAD3] text-white px-6 py-4 rounded-md mb-6 text-lg font-medium hover:brightness-90 transition">
+        Tulang & Sendi
+      </button>
+      <div class="space-y-3">
+        <button onclick="openModal('AutoImun Tulang')"
+          class="w-full text-left bg-teal-100 text-teal-700 px-4 py-2 rounded hover:bg-teal-200 transition">AutoImun</button>
+        <button onclick="openModal('Nyeri Sendi / Rematik')"
+          class="w-full text-left bg-teal-100 text-teal-700 px-4 py-2 rounded hover:bg-teal-200 transition">Nyeri Sendi /
+          Rematik</button>
+        <button onclick="openModal('Tulang Syaraf dan Otot')"
+          class="w-full text-left bg-teal-100 text-teal-700 px-4 py-2 rounded hover:bg-teal-200 transition">Tulang Syaraf dan
+          Otot</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Modal -->
+  <div id="infoModal"
+    class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z-50">
+    <div
+      class="bg-white rounded-lg shadow-lg max-w-md w-full p-6 relative max-h-[calc(100vh-100px)] overflow-y-auto">
+      <button onclick="closeModal()" class="absolute top-2 right-3 text-gray-600 hover:text-gray-900 text-2xl font-bold">&times;</button>
+      <h3 id="modalTitle" class="text-xl font-semibold mb-4 text-gray-900"></h3>
+      <pre id="modalContent" class="text-gray-700 whitespace-pre-wrap"></pre>
+    </div>
+  </div>
+</section>
+
+<script>
+  const modal = document.getElementById('infoModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalContent = document.getElementById('modalContent');
+
+  const infoData = {
+    "Minuman untuk Alergi": `Ganti semua air anda dengan air alkali atau PH netral, minum sesering mungkin. Saat minum tambahkan 1 sdt saja madu. Setiap mau shalat minum air campuran madu (kurleb 300cc) bisa juga ditambahkan satu kapsul habbatussauda.
+Resep minuman :
+1 buah kayu manis
+3-5 biji cengkeh
+3 buah bunga lawang
+200-300 cc air
+Seduh dengan air panas diamkan hingga hangat
+Boleh tambahkan madu atau bisa direbus dengan api kecil hingga hangat
+Setelah agak hangat baru tambahkan madu
+
+Source : @zaidulakbar @elhanaan @alawiyah_tuti @rhosa_liena`,
+    "Jus untuk Sinusitus": `Bahan :
+2 buah wortel (di juicer)
+Sejempol jahe (di juicer)
+Perasan lemon
+Konsumsi 2x sehari
+Khasiat lainnya : mengobati gangguan mata, pencernaan, reumatik dan nyeri sendi
+Rutin berjemur pagi selama 1 jam, antara jam 06.30 – 7.30 (atau menyesuaikan matahari terbit di daerah masing2)
+
+Sumber : @buan_buana @rhosa_liena`,
+    "Gatal gatal Alergi": `Bahan :
+3 jempol temulawak
+Asam jawa sebesar telur ayam
+2 gelas air (kurleb 500 ml)
+Gula aren secukupnya
+Cara :
+Rebus semua bahan hingga tersisa segelas air kurleb 1 gelas
+Diamkan hingga hangat lalu saring
+Konsumsi 2x sehari
+Khasiat lainnya untuk membersihkan usus dan liver
+
+SUMBER : @buan_buana @hindipendent @rhosa_liena`,
+    "Autoimun": `Bahan :
+5 cm lengkuas
+5 cm jahe
+5 cm sereh
+2 sdm madu
+Cara :
+Parut ketiga bahan tsb lalu didihkan dalam 300 ml air selama 3 menit
+Tunggu hingga hangat lalu saring dan beri madu
+Minum selagi hangat
+Konsumsi sebelum makan 2-3 kali sehari
+Ampas saringannya campur dengan 100cc minyak zaitun
+Diamkan semalaman(24 jam)Sebagai olesan area yang gatal, alergi/bengkak, iritasi atau masalah kulit lainnya
+
+SUMBER : @rhosa_liena`,
+    "Asma/Sesak Nafas": `SUMBER : @buan_buana @rhosa_liena
+
+Cara 1 :
+1 jari kencur iris tipis2
+5 lembar daun sirih di tumbuk
+1,5 gelas air rebus semua bahan hingga tersisa setengahnya
+Diamkan hingga hangat lalu beri 1 sdm air jeruk nipis dan 1 sdm madu
+Konsumsi setiap hari 2 jam menjelang tidur
+
+Cara 2 :
+3 buah wortel + 1 buah apel (juicer lalu ambil airnya)
+1 buah lemon (ambil airnya)
+Segenggam daun bayam
+3 biji cengkeh kering
+Blender air apel wortel + air lemon + bayam dan cengkeh hingga halus
+Konsumsi pagi dan sore
+
+Cara 3 :
+2 sdm garam himalaya
+1 gelas air panas
+Campur kedua bahan lalu hirup uapnya (inhaler alami)
+`,
+    "Infeksi Paru paru": `Sumber : @buan_buana @rhosa_liena
+
+Bahan :
+5 Buah wortel
+1 buah apel (disarankan yang hijau, lalu juicer)
+2 bawang putih kecil
+1 genggam daun bayam
+1 buah perasan jeruk lemon
+
+Cara :
+Campur semua bahan, lalu blender dan saring
+Konsumsi 3x sehari sebelum makan
+Boleh di tambah madu
+
+Pengobatan dan pencegahan pada penyakit paru paru seperti: asthma, respiratory problem, emfisema, bronchitis, pneumonia, TB dan gangguan paru2 lainnya
+`,
+    "Terapi Hidrasi": `SUMBER : @buan_buana @rhosa_liena
+
+Bahan :
+Jus ketimun +air lemon (dari 2/3buah timun)
+Jus semangka (dari 1/3 buah )
+Jus bengkoang (dari 3 buah)
+Jus pir hijau ( dari 3 buah)
+
+Keempat jus ini diminum secara bergantian
+Konsumsi 1 kali sehari saat perut kosong
+Perbanyak minum air putih. Jalan kaki dipagi hari minimal 30 menit – 1 jam
+Berjemur di pagi hari
+
+Program terapi hidrasi ini akan meningkatkan sistem kerja tubuh. Meningkatkan milyaran sel2 tubuh yang berperan dalam membantu proses penyembuhan berbagai kasus. Seperti Kanker, Diabetes, Rheumatik, Hipertensi, Penyakit Kulit, Gangguan Otak, Migrain Dan Sakit Kepala, Radang Hati Kronis, Ginjal, Batu Empedu, Kista, Pcos, Endometriosis, Miom, dll.
+`,
+    "Sirup batuk pilek/asma": `SUMBER : @zaidulakbar @sulistyowati_05 @rhosa_liena
+Bahan :
+3 sdm jahe bubuk
+3 sdm lemon juice/air jeruk nipis
+3 sdm kunyit bubuk
+1 sdm kayu manis bubuk
+¼ madu organik/madu murni 50 ml
+
+Cara :
+Semua bahan di campur/di blender
+Taruh di wadah kaca tertutup (rebus wadah kaca terlebih dahulu lalu keringkan)
+Masukkan kulkas , minum 1 sdm pagi hari dan malam hari
+`,
+    "Batuk Kering dan Berdahak": `*kering
+SUMBER : @zaidulbar @alawiyah_tuti @rhosa_liena
+Bahan :
+1 buah sereh
+1 jempol jahe
+1 buah jeruk nipis
+1 sendok madu murni
+300 ml air
+
+Cara :
+Iris tipis / geprek / parut jahe beserta sereh lalu rebus dengan api kecil kurleb 2 menit tidak perlu mendidih cukup hingga hangat lalu matikan kompor
+Jika sudah agak hangat beri jeruk nipis dan madu
+Minum 1x sehari
+
+*Berdahak
+SUMBER : @zaidulbar @rhosa_liena
+Bahan :
+1 sendok teh cengkeh
+3 star anise (bunga lawang, pekak)
+300 cc air
+
+Cara :
+Seduh dengan air panas, diamkan selama 20 menit boleh tambahkan madu
+
+Jangan lupa berdoa sebelum diminum pada Sang Maha Penyembuh Biidzillah Insyaallah
+
+Manfaat lainnya : Anti Bakteri, Anti Biotik, Meningkatkan Sistem Imun, Anti Parasit, Dan Segudang Manfaat.
+`,
+    "Radang Tenggorokan": `SUMBER : @rhosa_liena @sehatnabawi
+Bahan :
+3 sdm madu hutan/madu murni
+2 sdm VCO
+Sejempol jahe iris tipis
+
+Cara :
+Campur semua bahan (bentuknya seperti pasta/sirup kental)
+Minum satu sendok makan setiap pagi dan sore (tanpa dicampur air)
+Atau minum saat tenggorokan terasa gatal dan menyebabkan batuk
+`,
+    "Resep Anti Flu": `SUMBER : @zaidulakbar @theattarayyan @rhosa_liena
+
+ANTI FLU
+Kunyit
+Jeruk nipis peras
+Madu
+Seduh dengan air panas, diamkan hingga hangat, beri jeniper dan madu
+
+FLU
+1 ruas jahe
+1 batang kayu manis ukuran sedang
+3 buah cengkeh
+2 sdm madu
+1/2 sdt beepolen
+200-300 cc air agak panas
+
+Jahe di geprek, tambahkan cengkeh dan kayu manis diamkan hingga hangat lalu beri madu dan beepolen. Aduk rata
+
+Jangan lupa berdoa sebelum diminum pada Sang Maha Penyembuh Biidzillah Insyaallah
+`,
+    "AutoImun Tulang": `SUMBER : @zaidulakbar @rhosa_liena
+
+Bahan :
+2 batang daun sereh
+1/2-1 buah jeruk nipis
+Madu secukupnya
+300-400 ml air
+
+Cara :
+Potong kecil-kecil sereh lalu rebus sampai mendidih / direndam dengan air panas
+Tunggu hingga keluar uapnya dan air berubah warna
+Tunggu hangat lalu beri perasan jeruk nipis dan madu secukupnya hingga manis
+Sehari coba minum 3-5 kali ya
+Semoga Allah meReset ulang sistem imunnya
+
+Khasiat lainnya :
+- Hipertensi
+- Menyeimbangkan kolesterol
+- Asam urat
+- Nyeri sendi
+- Memperbaiki pencernaan
+`,
+    "Nyeri Sendi / Rematik": `SUMBER : @sehatnabawi @rhosa_liena
+
+Bahan :
+1 sdm madu
+2 sdm air hangat
+Sedikit kayu manis bubuk
+
+Cara :
+Campur semua bahan
+Aduk hingga berbentuk pasta
+Lalu oleskan pada area nyeri
+`,
+    "Tulang Syaraf dan Otot": `SUMBER : @buan_buana @rhosa_liena
+
+Bahan :
+2 buah pisang lokal
+3 sdm bubuk kacang almond
+7 butir kurma (buang bijinya)
+2 gelas air mineral
+
+Cara :
+Blender semua bahan hingga halus
+Konsumsi 2x sehari
+
+Selain untuk tulang dan otot, minuman ini bagus juga untuk pemulihan (makanan harian) jantung, stroke, hingga kanker lambung dan usus
+`
+  };
+
+  function openModal(title) {
+    modalTitle.textContent = title;
+    modalContent.textContent = infoData[title] || "Informasi tidak tersedia.";
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden'; // disable scroll halaman utama saat modal aktif
+  }
+
+  function closeModal() {
+    modal.classList.remove('flex');
+    modal.classList.add('hidden');
+    document.body.style.overflow = ''; // aktifkan scroll kembali saat modal tutup
+  }
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+</script>
+{% endblock %}

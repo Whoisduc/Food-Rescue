@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<main class="max-w-7xl mx-auto mt-7 px-6 pb-10 min-h-screen">
+
+  <!-- Greeting -->
+  <section class="mb-10">
+    <h1 class="text-4xl font-extrabold custom-teal-text leading-tight">Halo, {{ request.user.first_name|default:request.user.username }}!</h1>
+    <p class="text-gray-600 mt-2 max-w-xl">Terima kasih telah berkontribusi untuk mengurangi limbah makanan dan membantu yang membutuhkan.</p>
+  </section>
+
+  <!-- Statistik Donasi -->
+  <section class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+
+    <div
+      class="bg-white rounded-xl shadow-md p-8 flex flex-col items-center transition-transform duration-300 hover:scale-105 hover:shadow-xl cursor-default">
+      <i class="fas fa-hamburger fa-4x text-gradient-to-r from-teal-400 to-cyan-500 mb-5"></i>
+      <h2 class="text-2xl font-semibold mb-3 text-custom-teal">Total Donasi Makanan</h2>
+      <p class="text-5xl font-extrabold text-gray-900">{{ donasi_makanan.count }}</p>
+      <p class="text-gray-500 mt-1">Donasi yang sudah Anda berikan</p>
+    </div>
+
+    <div
+      class="bg-white rounded-xl shadow-md p-8 flex flex-col items-center transition-transform duration-300 hover:scale-105 hover:shadow-xl cursor-default">
+      <i class="fas fa-truck fa-4x text-gradient-to-r from-teal-400 to-cyan-500 mb-5"></i>
+      <h2 class="text-2xl font-semibold mb-3 text-custom-teal">Lokasi Donasi Terlayani</h2>
+      <p class="text-5xl font-extrabold text-gray-900">{{ lokasi_terlayani_count }}</p>
+      <p class="text-gray-500 mt-1">Panti asuhan & bank makanan</p>
+    </div>
+
+    <div
+      class="bg-white rounded-xl shadow-md p-8 flex flex-col items-center transition-transform duration-300 hover:scale-105 hover:shadow-xl cursor-default">
+      <i class="fas fa-calendar-check fa-4x text-gradient-to-r from-teal-400 to-cyan-500 mb-5"></i>
+      <h2 class="text-2xl font-semibold mb-3 text-custom-teal">Donasi Terbaru</h2>
+      {% if donasi_makanan %}
+        <p class="text-xl mt-2 font-semibold text-gray-900">{{ donasi_makanan.first.name }}</p>
+        <p class="text-gray-600 mt-1 text-sm">{{ donasi_makanan.first.date|date:"d M Y" }}</p>
+      {% else %}
+        <p class="text-gray-600 mt-2">Belum ada donasi</p>
+      {% endif %}
+    </div>
+
+  </section>
+
+  <!-- Search & Filter for Donation History -->
+  <section>
+    <h2 class="text-2xl font-semibold mb-4 custom-teal-text border-b border-custom-teal pb-2">Riwayat Donasi Makanan Anda</h2>
+    <input
+      type="text"
+      id="search-donation"
+      placeholder="Cari donasi berdasarkan nama atau lokasi..."
+      class="w-full mb-6 px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-teal-500"
+      onkeyup="filterDonations('donation-list', this.value)"
+      aria-label="Cari riwayat donasi makanan"
+    />
+    {% if donasi_makanan %}
+      <ul id="donation-list" class="space-y-4 max-h-96 overflow-y-auto scrollbar-thin scrollbar-thumb-teal-400 scrollbar-track-teal-100">
+        {% for donasi in donasi_makanan %}
+          <li
+            class="bg-white p-5 rounded-lg shadow-md flex flex-col md:flex-row md:justify-between md:items-center hover:shadow-lg transition cursor-pointer donation-item"
+          >
+            <div>
+              <h3 class="font-semibold text-lg text-custom-teal">{{ donasi.name }}</h3>
+              <p class="text-sm text-gray-700">Jenis: {{ donasi.types_of_help }}</p>
+              <p class="text-sm text-gray-600">Lokasi: {{ donasi.location }}</p>
+            </div>
+            <p class="text-xs text-gray-500 mt-2 md:mt-0">{{ donasi.date|date:"d M Y" }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="text-gray-600 italic">Anda belum melakukan donasi makanan.</p>
+    {% endif %}
+  </section>
+
+</main>
+
+<script>
+  // Simple client-side filter for donation list
+  function filterDonations(listId, query) {
+    query = query.toLowerCase();
+    const list = document.getElementById(listId);
+    const items = list.getElementsByClassName('donation-item');
+    Array.from(items).forEach(item => {
+      const text = item.textContent.toLowerCase();
+      item.style.display = text.includes(query) ? '' : 'none';
+    });
+  }
+</script>
+
+<style>
+  /* Custom scrollbar for better UX */
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: #d1e7e9;
+    border-radius: 10px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: #30cad3;
+    border-radius: 10px;
+    border: 1px solid #d1e7e9;
+  }
+</style>
+{% endblock %}

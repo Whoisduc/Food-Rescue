@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="py-14 px-6 bg-gradient-to-br from-blue-100 to-blue-200 min-h-screen">
+    <div class="max-w-7xl mx-auto">
+        <h1 class="text-4xl font-extrabold text-center custom-teal-text mb-12 drop-shadow-md">
+            Tips Cara Mengurangi Limbah di Lingkungan Rumah dan Usaha
+        </h1>
+
+        <div class="flex flex-col md:flex-row justify-center gap-10">
+            <!-- Card 1: Cara Mengurangi Limbah di Lingkungan Rumah -->
+            <div
+                class="w-full md:w-5/12 bg-white rounded-xl shadow-lg overflow-hidden transform transition-transform duration-300 hover:scale-105 hover:shadow-2xl cursor-pointer"
+                onclick="location.href='{% url 'rumah' %}'"
+                >
+                <div class="relative h-64 md:h-72">
+                    <img src="{% static 'img/rumah.svg' %}" alt="Cara Mengurangi Limbah di Lingkungan Rumah"
+                        class="object-contain w-full h-full p-6 bg-amber-50" />
+                </div>
+                <div class="p-6 text-center">
+                    <h2 class="text-2xl font-semibold text-teal-800 mb-4">Cara Mengurangi Limbah di Lingkungan Rumah</h2>
+                    <a href="{% url 'rumah' %}"
+                       class="inline-flex items-center justify-center bg-amber-400 hover:bg-amber-500 text-white font-semibold px-8 py-3 rounded-full shadow-md transition-colors duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9 5l7 7-7 7" />
+                        </svg>
+                        Selengkapnya
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 2: Cara Mengurangi Limbah di Lingkungan Usaha -->
+            <div
+                class="w-full md:w-5/12 bg-white rounded-xl shadow-lg overflow-hidden transform transition-transform duration-300 hover:scale-105 hover:shadow-2xl cursor-pointer"
+                onclick="location.href='{% url 'kantor' %}'"
+                >
+                <div class="relative h-64 md:h-72">
+                    <img src="{% static 'img/tips2.svg' %}" alt="Cara Mengurangi Limbah di Lingkungan Usaha"
+                        class="object-contain w-full h-full p-6 bg-amber-50" />
+                </div>
+                <div class="p-6 text-center">
+                    <h2 class="text-2xl font-semibold text-teal-800 mb-4">Cara Mengurangi Limbah di Lingkungan Usaha</h2>
+                    <a href="{% url 'kantor' %}"
+                       class="inline-flex items-center justify-center bg-amber-400 hover:bg-amber-500 text-white font-semibold px-8 py-3 rounded-full shadow-md transition-colors duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9 5l7 7-7 7" />
+                        </svg>
+                        Selengkapnya
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

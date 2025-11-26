@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="py-12 px-6 flex-grow bg-gradient-to-b from-blue-50 to-white">
+    <div class="max-w-7xl mx-auto">
+        <h1 class="text-4xl font-extrabold text-center custom-teal-text mb-12 drop-shadow-md">
+            Cara Mengurangi Limbah di Lingkungan Kantor
+        </h1>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Card 1: Adakan Program Daur Ulang -->
+            <div
+                class="bg-white rounded-xl shadow-lg p-6 text-center transition-transform duration-300 hover:scale-[1.05] hover:shadow-2xl cursor-pointer">
+                <div class="overflow-hidden rounded-full w-28 h-28 mx-auto mb-5">
+                    <img src="{% static 'img/kantor1.svg' %}" alt="Adakan Program Daur Ulang"
+                        class="object-contain w-full h-full transition-transform duration-300 hover:scale-110" />
+                </div>
+                <h2 class="text-xl font-semibold mb-2 border-b-4 border-custom-teal inline-block pb-1">
+                    Adakan Program Daur Ulang
+                </h2>
+                <div class="mx-auto mb-4 w-8 border-b-2 border-amber-400"></div>
+                <p class="text-sm text-gray-600 px-3">
+                    Laksanakan program daur ulang untuk mengurangi limbah di kantor.
+                </p>
+            </div>
+
+            <!-- Card 2: Adakan Program Daur Ulang -->
+            <div
+                class="bg-white rounded-xl shadow-lg p-6 text-center transition-transform duration-300 hover:scale-[1.05] hover:shadow-2xl cursor-pointer">
+                <div class="overflow-hidden rounded-full w-28 h-28 mx-auto mb-5">
+                    <img src="{% static 'img/kantor2.svg' %}" alt="Adakan Program Daur Ulang"
+                        class="object-contain w-full h-full transition-transform duration-300 hover:scale-110" />
+                </div>
+                <h2 class="text-xl font-semibold mb-2 border-b-4 border-custom-teal inline-block pb-1">
+                    Adakan Program Daur Ulang
+                </h2>
+                <div class="mx-auto mb-4 w-8 border-b-2 border-amber-400"></div>
+                <p class="text-sm text-gray-600 px-3">
+                    Kantor dapat memulai program ini untuk mengurangi sampah plastik dan kertas.
+                </p>
+            </div>
+
+            <!-- Card 3: Sediakan Tempat Sampah Terpisah -->
+            <div
+                class="bg-white rounded-xl shadow-lg p-6 text-center transition-transform duration-300 hover:scale-[1.05] hover:shadow-2xl cursor-pointer">
+                <div class="overflow-hidden rounded-full w-28 h-28 mx-auto mb-5">
+                    <img src="{% static 'img/kantor3.svg' %}" alt="Sediakan Tempat Sampah Terpisah"
+                        class="object-contain w-full h-full transition-transform duration-300 hover:scale-110" />
+                </div>
+                <h2 class="text-xl font-semibold mb-2 border-b-4 border-custom-teal inline-block pb-1">
+                    Sediakan Tempat Sampah Terpisah
+                </h2>
+                <div class="mx-auto mb-4 w-8 border-b-2 border-amber-400"></div>
+                <p class="text-sm text-gray-600 px-3">
+                    Pisahkan sampah organik, non-organik, dan sampah lainnya untuk mempermudah daur ulang.
+                </p>
+            </div>
+
+            <!-- Card 4: Gunakan Cangkir atau Botol Sendiri -->
+            <div
+                class="bg-white rounded-xl shadow-lg p-6 text-center transition-transform duration-300 hover:scale-[1.05] hover:shadow-2xl cursor-pointer">
+                <div class="overflow-hidden rounded-full w-28 h-28 mx-auto mb-5">
+                    <img src="{% static 'img/kantor4.svg' %}" alt="Gunakan Cangkir atau Botol Sendiri"
+                        class="object-contain w-full h-full transition-transform duration-300 hover:scale-110" />
+                </div>
+                <h2 class="text-xl font-semibold mb-2 border-b-4 border-custom-teal inline-block pb-1">
+                    Gunakan Cangkir atau Botol Sendiri
+                </h2>
+                <div class="mx-auto mb-4 w-8 border-b-2 border-amber-400"></div>
+                <p class="text-sm text-gray-600 px-3">
+                    Hindari penggunaan cangkir dan botol plastik sekali pakai di kantor.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

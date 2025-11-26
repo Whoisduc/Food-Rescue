@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="py-10 px-8 bg-blue-100 min-h-screen">
+    <div class="max-w-7xl mx-auto">
+        <h1 class="text-4xl font-extrabold text-center custom-teal-text mb-10 drop-shadow-md">Peta Titik Donasi</h1>
+
+        <div class="space-y-4 max-h-[450px] overflow-y-auto pr-2 mb-10 scrollbar-thin scrollbar-thumb-teal-400 scrollbar-track-teal-100">
+            {% for point in donation_points %}
+            <div
+                class="bg-white p-6 rounded-xl shadow-lg cursor-pointer hover:bg-teal-100 transition-colors duration-300"
+                onclick="focusMap({{ point.latitude }}, {{ point.longitude }}, '{{ point.name|escapejs }}')"
+            >
+                <h3 class="font-semibold text-xl text-custom-teal mb-1">{{ point.name }}</h3>
+                <p class="text-gray-700"><span class="font-semibold">📍</span> {{ point.address }}</p>
+                {% if point.phone %}
+                <p class="text-gray-700"><span class="font-semibold">📞</span> {{ point.phone }}</p>
+                {% endif %}
+                {% if point.operating_hours %}
+                <p class="text-gray-700"><span class="font-semibold">⏰</span> Jam Operasional: {{ point.operating_hours }}</p>
+                {% endif %}
+                {% if point.needed_help %}
+                <p class="text-gray-700"><span class="font-semibold">🍽️</span> Bantuan Dibutuhkan: {{ point.needed_help }}</p>
+                {% endif %}
+            </div>
+            {% empty %}
+            <p class="text-gray-600 italic">Belum ada titik donasi yang terdaftar.</p>
+            {% endfor %}
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl shadow-xl">
+            <div id="map" style="height: 450px; border-radius: 16px;"></div>
+        </div>
+    </div>
+</section>
+
+<style>
+  /* Custom scrollbar for better UX */
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: #d1e7e9;
+    border-radius: 10px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: #30cad3;
+    border-radius: 10px;
+    border: 2px solid #d1e7e9;
+  }
+</style>
+
+<script>
+    var map = L.map('map').setView([-5.3834784, 105.30107], 13);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution:
+            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    var markers = [];
+
+    {% for point in donation_points %}
+        var marker{{ forloop.counter }} = L.marker([{{ point.latitude }}, {{ point.longitude }}])
+            .addTo(map)
+            .bindPopup("<b>{{ point.name|escapejs }}</b><br>{{ point.address|escapejs }}");
+        markers.push(marker{{ forloop.counter }});
+    {% endfor %}
+
+    function focusMap(lat, lng, name) {
+        map.setView([lat, lng], 16);
+        markers.forEach(function(marker) {
+            var mLatLng = marker.getLatLng();
+            if (mLatLng.lat === lat && mLatLng.lng === lng) {
+                marker.openPopup();
+            }
+        });
+    }
+</script>
+{% endblock %}

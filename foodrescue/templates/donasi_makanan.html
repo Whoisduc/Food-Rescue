@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="py-14 px-8 bg-blue-100 min-h-screen">
+    <div class="max-w-7xl mx-auto bg-white rounded-2xl shadow-2xl p-10">
+        <h2 class="text-3xl font-semibold text-center custom-teal-text mb-10">Donasi Sekarang</h2>
+
+        <!-- Tab for Donation Type -->
+        <div class="flex justify-center space-x-6 mb-10">
+            <button
+                class="py-3 px-8 rounded-full bg-teal-600 text-white border-2 border-custom-teal hover:bg-teal-700 hover:border-teal-700 transition duration-300 font-semibold shadow-md"
+            >
+                Donasi Makanan
+            </button>
+            <a href="{% url 'donasi_uang' %}" class="inline-block">
+                <button
+                    class="py-3 px-8 rounded-full bg-white custom-teal-text border-2 border-custom-teal hover:bg-teal-600 hover:text-white hover:border-teal-600 transition duration-300 font-semibold shadow-md"
+                >
+                    Donasi Uang
+                </button>
+            </a>
+        </div>
+
+        {% if error %}
+        <p class="text-red-600 text-center mb-6 font-medium">{{ error }}</p>
+        {% endif %}
+
+        <form method="post" class="space-y-8">
+            {% csrf_token %}
+            <div>
+                <label for="food-type" class="block text-sm font-medium text-gray-700">Jenis Makanan:</label>
+                <input
+                    type="text"
+                    id="food-type"
+                    name="food_type"
+                    placeholder="Contoh: Nasi Uduk, Buah Segar"
+                    class="w-full mt-2 px-5 py-3 border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-3 focus:ring-teal-400 focus:border-teal-600 transition"
+                    required
+                />
+            </div>
+
+            <div>
+                <label for="quantity" class="block text-sm font-medium text-gray-700">Jumlah:</label>
+                <input
+                    type="text"
+                    id="quantity"
+                    name="quantity"
+                    placeholder="Jumlah Porsi Atau Unit"
+                    class="w-full mt-2 px-5 py-3 border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-3 focus:ring-teal-400 focus:border-teal-600 transition"
+                    required
+                />
+            </div>
+
+            <div>
+                <label for="description" class="block text-sm font-medium text-gray-700">Deskripsi:</label>
+                <textarea
+                    id="description"
+                    name="description"
+                    placeholder="Informasi Tambahan Tentang makanan..."
+                    rows="4"
+                    class="w-full mt-2 px-5 py-3 border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-3 focus:ring-teal-400 focus:border-teal-600 transition resize-none"
+                ></textarea>
+            </div>
+
+            <div>
+                <label for="expiry-date" class="block text-sm font-medium text-gray-700">Tanggal Kedaluarsa:</label>
+                <input
+                    type="date"
+                    id="expiry-date"
+                    name="expiry_date"
+                    class="w-full mt-2 px-5 py-3 border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-3 focus:ring-teal-400 focus:border-teal-600 transition"
+                />
+            </div>
+
+            <div>
+                <label for="location" class="block text-sm font-medium text-gray-700">Pilih Lokasi Penerima:</label>
+                <select
+                    id="location"
+                    name="location"
+                    class="w-full mt-2 px-5 py-3 border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-3 focus:ring-teal-400 focus:border-teal-600 transition"
+                    required
+                >
+                    <option value="" disabled selected>-- Pilih Lokasi --</option>
+                    {% for point in donation_points %}
+                        <option value="{{ point.name }}">{{ point.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label for="delivery-method" class="block text-sm font-medium text-gray-700">Cara Pengiriman:</label>
+                <select
+                    id="delivery-method"
+                    name="delivery_method"
+                    class="w-full mt-2 px-5 py-3 border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-3 focus:ring-teal-400 focus:border-teal-600 transition"
+                    required
+                >
+                    <option value="Diantar oleh Donatur">Diantar oleh Donatur</option>
+                    <option value="Dikirim via Kurir">Dikirim via Kurir</option>
+                </select>
+            </div>
+
+            <div class="text-center mt-10">
+                <button
+                    type="submit"
+                    class="py-3 px-10 bg-teal-600 text-white font-semibold rounded-full hover:bg-teal-700 shadow-lg transition duration-300"
+                >
+                    Donasi Makanan
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- Map Section -->
+<section class="py-14 px-8 bg-blue-100">
+    <div class="max-w-7xl mx-auto">
+        <h2 class="text-3xl font-semibold text-center text-custom-teal mb-10">Lokasi Penerima Donasi Terdekat</h2>
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <div id="map" style="height: 420px; border-radius: 12px;"></div>
+        </div>
+    </div>
+</section>
+
+<script>
+    var map = L.map('map').setView([-5.3834784, 105.30107], 13);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution:
+            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    }).addTo(map);
+
+    const donationPoints = [
+        {% for point in donation_points %}
+        {
+            name: "{{ point.name|escapejs }}",
+            lat: {{ point.latitude }},
+            lng: {{ point.longitude }},
+            address: "{{ point.address|default:''|escapejs }}"
+        },
+        {% endfor %}
+    ];
+
+    donationPoints.forEach(function(point) {
+        const marker = L.marker([point.lat, point.lng]).addTo(map);
+        marker.bindPopup(`<b>${point.name}</b><br>${point.address}`);
+    });
+
+    if (donationPoints.length > 0) {
+        const group = new L.featureGroup(donationPoints.map(p => L.marker([p.lat, p.lng])));
+        map.fitBounds(group.getBounds().pad(0.2));
+    }
+</script>
+{% endblock %}

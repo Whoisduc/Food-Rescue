@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="py-12 px-6 flex-grow bg-gradient-to-b from-blue-50 to-white">
+    <div class="max-w-7xl mx-auto">
+        <h1 class="text-4xl font-extrabold text-center custom-teal-text mb-12 drop-shadow-md">
+            Cara Mengurangi Limbah di Lingkungan Rumah
+        </h1>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Card 1: Pilah Sampah -->
+            <div
+                class="bg-white rounded-xl shadow-lg p-6 text-center transition-transform duration-300 hover:scale-[1.05] hover:shadow-2xl cursor-pointer">
+                <div class="overflow-hidden rounded-full w-28 h-28 mx-auto mb-5">
+                    <img src="{% static 'img/rumah1.svg' %}" alt="Pilah Sampah" class="object-contain w-full h-full transition-transform duration-300 hover:scale-110" />
+                </div>
+                <h2 class="text-xl font-semibold mb-2 border-b-4 border-custom-teal inline-block pb-1">
+                    Pilah Sampah
+                </h2>
+                <div class="mx-auto mb-4 w-8 border-b-2 border-amber-400"></div>
+                <p class="text-sm text-gray-600 px-3">
+                    Pisahkan sampah organik dan non-organik untuk memudahkan proses daur ulang.
+                </p>
+                <!-- Optional button -->
+                <!-- <a href="#" class="mt-4 inline-block text-amber-500 font-semibold hover:underline">Selengkapnya</a> -->
+            </div>
+
+            <!-- Card 2: Manfaatkan Kompos -->
+            <div
+                class="bg-white rounded-xl shadow-lg p-6 text-center transition-transform duration-300 hover:scale-[1.05] hover:shadow-2xl cursor-pointer">
+                <div class="overflow-hidden rounded-full w-28 h-28 mx-auto mb-5">
+                    <img src="{% static 'img/rumah2.svg' %}" alt="Manfaatkan Kompos" class="object-contain w-full h-full transition-transform duration-300 hover:scale-110" />
+                </div>
+                <h2 class="text-xl font-semibold mb-2 border-b-4 border-custom-teal inline-block pb-1">
+                    Manfaatkan Kompos
+                </h2>
+                <div class="mx-auto mb-4 w-8 border-b-2 border-amber-400"></div>
+                <p class="text-sm text-gray-600 px-3">
+                    Gunakan sampah organik untuk membuat kompos dan mendukung pertumbuhan tanaman.
+                </p>
+            </div>
+
+            <!-- Card 3: Kurangi Penggunaan Plastik Sekali Pakai -->
+            <div
+                class="bg-white rounded-xl shadow-lg p-6 text-center transition-transform duration-300 hover:scale-[1.05] hover:shadow-2xl cursor-pointer">
+                <div class="overflow-hidden rounded-full w-28 h-28 mx-auto mb-5">
+                    <img src="{% static 'img/rumah3.svg' %}" alt="Kurangi Penggunaan Plastik Sekali Pakai" class="object-contain w-full h-full transition-transform duration-300 hover:scale-110" />
+                </div>
+                <h2 class="text-xl font-semibold mb-2 border-b-4 border-custom-teal inline-block pb-1 leading-snug">
+                    Kurangi Penggunaan Plastik Sekali Pakai
+                </h2>
+                <div class="mx-auto mb-4 w-8 border-b-2 border-amber-400"></div>
+                <p class="text-sm text-gray-600 px-3">
+                    Hindari penggunaan plastik sekali pakai dan pilih alternatif yang ramah lingkungan.
+                </p>
+            </div>
+
+            <!-- Card 4: Gunakan Barang Bekas -->
+            <div
+                class="bg-white rounded-xl shadow-lg p-6 text-center transition-transform duration-300 hover:scale-[1.05] hover:shadow-2xl cursor-pointer">
+                <div class="overflow-hidden rounded-full w-28 h-28 mx-auto mb-5">
+                    <img src="{% static 'img/rumah4.svg' %}" alt="Gunakan Barang Bekas" class="object-contain w-full h-full transition-transform duration-300 hover:scale-110" />
+                </div>
+                <h2 class="text-xl font-semibold mb-2 border-b-4 border-custom-teal inline-block pb-1">
+                    Gunakan Barang Bekas
+                </h2>
+                <div class="mx-auto mb-4 w-8 border-b-2 border-amber-400"></div>
+                <p class="text-sm text-gray-600 px-3">
+                    Manfaatkan barang bekas untuk mengurangi limbah dan memaksimalkan penggunaan barang.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

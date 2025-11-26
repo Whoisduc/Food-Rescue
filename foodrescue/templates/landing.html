@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="relative text-left py-24 px-8 md:px-16" 
+    style="background-image: url('{% static 'img/landing 1.jpg' %}'); background-size: cover; background-position: center;">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#30CAD3]/90 to-transparent backdrop-blur-sm"></div>
+
+    <div class="relative max-w-2xl z-10 text-white animate-fadeIn">
+        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight drop-shadow-lg">
+            Selamatkan Makanan Selamatkan Dunia
+        </h1>
+        <p class="text-lg md:text-xl mt-6 drop-shadow-md">
+            Setiap makanan yang terselamatkan adalah langkah kecil menuju dunia yang lebih adil dan berkelanjutan.
+        </p>
+        <div class="mt-8 flex space-x-6">
+            <a href="{% url 'login' %}"
+               class="custom-teal-text bg-white px-6 py-2 rounded-full font-semibold text-lg hover:bg-teal-500 hover:text-white transition duration-300 shadow-md">
+                Masuk
+            </a>
+            <a href="{% url 'register' %}"
+               class="bg-teal-950 custom-teal-text px-6 py-2 rounded-full font-semibold text-lg hover:bg-teal-500 hover:text-white transition duration-300 shadow-md">
+                Daftar
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Berita Terbaru Section -->
+<section class="py-10 bg-white">
+    <h2 class="text-4xl font-bold text-center custom-teal-text mb-10">Berita Terbaru</h2>
+    <div class="flex flex-wrap justify-center gap-8 px-4">
+        <div class="w-72 h-64 rounded-lg overflow-hidden shadow-lg transition-transform transform hover:scale-105 hover:shadow-2xl cursor-pointer">
+            <img src="{% static 'img/landing 2.svg' %}" alt="Image 1" class="object-cover w-full h-full">
+        </div>
+        <div class="w-72 h-64 rounded-lg overflow-hidden shadow-lg transition-transform transform hover:scale-105 hover:shadow-2xl cursor-pointer">
+            <img src="{% static 'img/landing 3.svg' %}" alt="Image 2" class="object-cover w-full h-full">
+        </div>
+        <div class="w-72 h-64 rounded-lg overflow-hidden shadow-lg transition-transform transform hover:scale-105 hover:shadow-2xl cursor-pointer">
+            <img src="{% static 'img/landing 4.svg' %}" alt="Image 3" class="object-cover w-full h-full">
+        </div>
+    </div>
+</section>
+
+<style>
+  @keyframes fadeIn {
+    0% {opacity: 0; transform: translateY(15px);}
+    100% {opacity: 1; transform: translateY(0);}
+  }
+  .animate-fadeIn {
+    animation: fadeIn 0.8s ease forwards;
+  }
+</style>
+{% endblock %}
